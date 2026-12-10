@@ -1,7 +1,7 @@
 // ID Spreadsheet "Web Mitra Sosial 7301" (dari URL: /spreadsheets/d/<ID>/edit). Hanya dibaca.
-const SRC_ID = 'GANTI_DENGAN_ID_SPREADSHEET_WEB_MITRA_SOSIAL_7301';
+const SRC_ID = '18iXotPC6QdtfCxtRk7ohVllpGZPAFVhxbbTPrd0y28E';
 // ID Spreadsheet "Matrik Kegiatan Sosial Tahun 2026" (tab SLS untuk database SLS, tab Beranda untuk daftar pegawai). Hanya dibaca.
-const MATRIK_ID = 'GANTI_DENGAN_ID_SPREADSHEET_MATRIK_KEGIATAN_SOSIAL_2026';
+const MATRIK_ID = '1mFg1xGJoRri0OOqIh_7hl2UfPuybnj-FH06Leje1T9A';
 const MH = ['survei', 'pjk', 'inda', 'supervisi', 'mulai', 'selesai', 'tarif', 'satuan', 'vol'];
 const H = ['id', 'survei', 'pml', 'pcl', 'sobat', 'kec', 'desa', 'nks', 'sls', 'idsls', 'extra'];
 
