@@ -161,7 +161,7 @@ const RC={PML:'#f97316',PCL:'#facc15',Inda:'#16a34a',Supervisi:'#1e3a8a',PJK:'#7
 const $=s=>document.querySelector(s),esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const up=t=>String(t||'').trim().toUpperCase(),nz=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').trim();
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3000)};
-const API_URL='GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT';
+const API_URL='https://script.google.com/macros/s/AKfycbwjpys9dH2hmi9qfsS1hvc5uFrsBmXH8FEjbqkTktDezKFjtDGfVvDyYzoWJVB6id__Fg/exec';
 const inGas=()=>window.google&&google.script&&google.script.run;
 const run=(fn,...a)=>inGas()?new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(e=>{toast(e.message);no(e)})[fn](...a))
   :fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data}).catch(e=>{toast('Gagal terhubung: '+e.message);throw e});
