@@ -1,8 +1,9 @@
 // ID Spreadsheet "Web Mitra Sosial 7301" (dari URL: /spreadsheets/d/<ID>/edit). Hanya dibaca.
-const SRC_ID = '18iXotPC6QdtfCxtRk7ohVllpGZPAFVhxbbTPrd0y28E';
+const SRC_ID = 'GANTI_DENGAN_ID_SPREADSHEET_WEB_MITRA_SOSIAL_7301';
 // ID Spreadsheet "Matrik Kegiatan Sosial Tahun 2026" (tab SLS untuk database SLS, tab Beranda untuk daftar pegawai). Hanya dibaca.
-const MATRIK_ID = '1mFg1xGJoRri0OOqIh_7hl2UfPuybnj-FH06Leje1T9A';
-const MH = ['survei', 'pjk', 'inda', 'supervisi', 'mulai', 'selesai', 'tarif', 'satuan', 'vol'];
+const MATRIK_ID = 'GANTI_DENGAN_ID_SPREADSHEET_MATRIK_KEGIATAN_SOSIAL_2026';
+const MH = ['survei', 'pjk', 'inda', 'supervisi', 'mulai', 'selesai', 'tarif', 'satuan', 'vol', 'mulai_pm', 'selesai_pm', 'pm_on', 'honor'];
+const parseJ_ = s => { try { return s ? JSON.parse(s) : {}; } catch (e) { return {}; } };
 const H = ['id', 'survei', 'pml', 'pcl', 'sobat', 'kec', 'desa', 'nks', 'sls', 'idsls', 'extra'];
 
 function doGet(e) {
@@ -91,7 +92,7 @@ function bootstrap() {
     pegawai: peg.map(r => r.nama),
     pwarna: pw,
     vol: rows_(sh_(d, 'Volume', ['survei', 'nama', 'vol'])).reduce((o, r) => (o[r.survei + '|' + r.nama] = Number(r.vol), o), {}),
-    meta: rows_(sh_(d, 'Meta', MH)).reduce((o, r) => (o[r.survei] = { pjk: sp_(r.pjk), inda: sp_(r.inda), supervisi: sp_(r.supervisi), mulai: r.mulai || '', selesai: r.selesai || '', tarif: r.tarif || '', satuan: r.satuan || '', vol: r.vol || '' }, o), {}),
+    meta: rows_(sh_(d, 'Meta', MH)).reduce((o, r) => (o[r.survei] = { pjk: sp_(r.pjk), inda: sp_(r.inda), supervisi: sp_(r.supervisi), mulai: r.mulai || '', selesai: r.selesai || '', tarif: r.tarif || '', satuan: r.satuan || '', vol: r.vol || '', mulai_pm: r.mulai_pm || '', selesai_pm: r.selesai_pm || '', pm_on: r.pm_on === '1', honor: parseJ_(r.honor) }, o), {}),
     kolom: rows_(sh_(d, 'Kolom', ['survei', 'kolom'])).reduce((o, r) => (o[r.survei] = sp_(r.kolom), o), {})
   };
 }
@@ -121,7 +122,7 @@ function saveSurvei(survei, rows, kolom, meta) {
   upsert_(sh_(d, 'Kolom', ['survei', 'kolom']), survei, [survei, (kolom || []).join('|')], 2);
   meta = meta || {};
   upsert_(sh_(d, 'Meta', MH), survei,
-    [survei, (meta.pjk || []).join('|'), (meta.inda || []).join('|'), (meta.supervisi || []).join('|'), meta.mulai || '', meta.selesai || '', meta.tarif || '', meta.satuan || '', meta.vol || ''], 9, MH);
+    [survei, (meta.pjk || []).join('|'), (meta.inda || []).join('|'), (meta.supervisi || []).join('|'), meta.mulai || '', meta.selesai || '', '', '', meta.vol || '', meta.mulai_pm || '', meta.selesai_pm || '', meta.pm_on ? '1' : '', JSON.stringify(meta.honor || {})], 13, MH);
   return bootstrap();
 }
 function upsert_(sh, key, row, n, hdr) {
